@@ -75,6 +75,44 @@ export function applyColors(settings, overrides = {}) {
     }
 }
 
+const MEMBER_STYLE_ID = 'yt-member-colors';
+/** Colors a group member can set for their own messages */
+const MEMBER_GROUPS = ['Character', 'Formatting'];
+
+/**
+ * In a group chat, gives each member's messages that character's own colors (the ones set
+ * with "Only <character>"). Colors the group or group chat sets in the look editor apply to
+ * every member, so they win. Written as one small stylesheet keyed on the message's name,
+ * so nothing runs per message; it's removed outside group chats and while the theme is off.
+ */
+export function applyMemberColors(settings, overrides = {}) {
+    const { groupId, groups, characters } = SillyTavern.getContext();
+    const members = settings.enabled && groupId ? groups.find(x => x.id === groupId)?.members ?? [] : [];
+    const fields = COLOR_FIELDS.filter(field => MEMBER_GROUPS.includes(field.group) && !HEX_COLOR.test(overrides[field.key] ?? ''));
+    const rules = [];
+    for (const avatar of members) {
+        const name = characters.find(x => x.avatar === avatar)?.name;
+        const colors = settings.characterThemes?.[avatar]?.colors ?? {};
+        const declarations = fields
+            .filter(field => HEX_COLOR.test(colors[field.key] ?? ''))
+            .map(field => `${field.cssVar}: ${colors[field.key]};`);
+        if (name && declarations.length) {
+            rules.push(`body.yodayo-tavern #chat .mes[ch_name="${CSS.escape(name)}"]:not([is_user="true"]) { ${declarations.join(' ')} }`);
+        }
+    }
+    let style = document.getElementById(MEMBER_STYLE_ID);
+    if (!rules.length) {
+        style?.remove();
+        return;
+    }
+    if (!style) {
+        style = el('style');
+        style.id = MEMBER_STYLE_ID;
+        document.head.append(style);
+    }
+    style.textContent = rules.join('\n');
+}
+
 /**
  * Builds and wires the Colors section of the settings panel.
  * @param {object} options
@@ -89,7 +127,17 @@ export function initColorControls({ getSettings, onChange }) {
         return () => {};
     }
 
-    const isCharacterScope = () => scope.value === 'character' && Boolean(getCurrentAvatar());
+    /**
+     * The character whose own colors are edited: the open character, or in a group chat the
+     * picked member. Null while editing the colors for all characters.
+     */
+    const scopeAvatar = () => {
+        if (scope.value === 'character') {
+            return getCurrentAvatar();
+        }
+        return scope.value.startsWith('member:') ? scope.value.slice('member:'.length) : null;
+    };
+    const isCharacterScope = () => Boolean(scopeAvatar());
 
     /** The color map being edited: all characters, or this character's overrides. */
     const getEditedColors = (create = false) => {
@@ -97,12 +145,12 @@ export function initColorControls({ getSettings, onChange }) {
         if (!isCharacterScope()) {
             return settings.colors;
         }
-        return getCharacterTheme(settings, getCurrentAvatar(), create)?.colors ?? {};
+        return getCharacterTheme(settings, scopeAvatar(), create)?.colors ?? {};
     };
 
     const previewValue = (field) => {
         const settings = getSettings();
-        const own = getCharacterTheme(settings, getCurrentAvatar())?.colors ?? {};
+        const own = getCharacterTheme(settings, scopeAvatar())?.colors ?? {};
         const value = (isCharacterScope() ? own[field.key] : undefined) ?? settings.colors[field.key];
         if (HEX_COLOR.test(value ?? '')) {
             return value;
@@ -133,7 +181,7 @@ export function initColorControls({ getSettings, onChange }) {
         reset.title = 'Back to default';
         reset.addEventListener('click', () => {
             delete getEditedColors()[field.key];
-            const avatar = getCurrentAvatar();
+            const avatar = scopeAvatar();
             if (isCharacterScope() && avatar) {
                 pruneCharacterTheme(getSettings(), avatar);
             }
@@ -148,7 +196,7 @@ export function initColorControls({ getSettings, onChange }) {
     const imageRow = document.getElementById('yt_char_image_row');
     const imageInput = /** @type {HTMLInputElement|null} */ (document.getElementById('yt_char_image'));
     imageInput?.addEventListener('input', debounce(() => {
-        const avatar = getCurrentAvatar();
+        const avatar = scopeAvatar();
         if (!avatar) {
             return;
         }
@@ -159,7 +207,7 @@ export function initColorControls({ getSettings, onChange }) {
 
     document.getElementById('yt_colors_reset')?.addEventListener('click', () => {
         const settings = getSettings();
-        const avatar = getCurrentAvatar();
+        const avatar = scopeAvatar();
         if (isCharacterScope() && avatar) {
             const theme = getCharacterTheme(settings, avatar);
             if (theme) {
@@ -176,15 +224,28 @@ export function initColorControls({ getSettings, onChange }) {
     scope.addEventListener('change', () => refresh());
 
     function refresh() {
-        const avatar = getCurrentAvatar();
-        const characterOption = scope.querySelector('option[value="character"]');
-        if (characterOption) {
-            characterOption.disabled = !avatar;
-            characterOption.textContent = avatar ? `Only ${getCurrentCharacterName()}` : 'Only this character (open a chat first)';
+        // in a group chat each member can be picked; otherwise the open character
+        const { groupId, groups, characters } = SillyTavern.getContext();
+        const previous = scope.value;
+        const all = el('option', '', 'All characters');
+        all.value = 'all';
+        const options = [all];
+        if (groupId) {
+            for (const member of groups.find(x => x.id === groupId)?.members ?? []) {
+                const option = el('option', '', `Only ${characters.find(x => x.avatar === member)?.name ?? member}`);
+                option.value = `member:${member}`;
+                options.push(option);
+            }
+        } else {
+            const current = getCurrentAvatar();
+            const option = el('option', '', current ? `Only ${getCurrentCharacterName()}` : 'Only this character (open a chat first)');
+            option.value = 'character';
+            option.disabled = !current;
+            options.push(option);
         }
-        if (!avatar && scope.value === 'character') {
-            scope.value = 'all';
-        }
+        scope.replaceChildren(...options);
+        scope.value = options.some(x => x.value === previous && !x.disabled) ? previous : 'all';
+        const avatar = scopeAvatar();
 
         const edited = getEditedColors();
         for (const field of COLOR_FIELDS) {
