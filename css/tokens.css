@@ -36,11 +36,13 @@ body.yodayo-tavern {
     --yt-char-quote: var(--yt-accent-text);
     --yt-char-em: var(--yt-muted);
     --yt-char-bubble: var(--yt-surface);
+    --yt-char-border: var(--yt-line);
     --yt-user-name: var(--yt-text);
     --yt-user-text: var(--yt-text);
     --yt-user-quote: var(--yt-user-text);
     --yt-user-em: color-mix(in srgb, var(--yt-user-text) 70%, transparent);
     --yt-user-bubble: color-mix(in srgb, var(--yt-accent) 14%, var(--yt-surface));
+    --yt-user-border: var(--yt-accent-line);
 
     /* Spacing scale */
     --yt-space-1: 4px;

@@ -146,7 +146,7 @@ The settings below are the most common ones:
 | Menu bar shortcut | A key combination that shows or hides the menu bar, Alt+M by default. |
 | Menu bar on phones | Bottom (default) or top. |
 | Menu width | Each menu opens at a width that suits it (for example 440px for AI settings, 820px for User Settings). Drag an open menu's edge to resize it; each menu remembers its own width. Double-click the edge to reset. |
-| Colors | Character name, text, dialogue ("quotes"), narration (*actions*) and bubble, plus your name, text, dialogue, narration and bubble. Set them for all characters, or for only the open character to override. |
+| Colors | Character name, text, dialogue ("quotes"), narration (*actions*), bold, dialogue glow, bubble and bubble border, the same for you, plus underline, strikethrough, inline code and link colors. Set them for all characters, or for only the open character to override. |
 | Character image | With "Only this character" selected, an image URL to show instead of the card art on the free side. |
 | Advanced | Every look setting Moonlit Echoes offers that applies to this theme, in groups: theme colors (secondary color, menu, menu bar, icon, chat field and scrollbar colors), message style (avatar size, spacing, name and text sizes, line height, context marker), background effects (blur, opacity, chat field blur), theme extras, chat (edge fade, justified text, hidden message details, favorite symbol), visual novel mode, phones and tablets, and raw CSS. |
 | Pop-out | The window icon in the panel's header opens these settings in a floating window you can drag around. |

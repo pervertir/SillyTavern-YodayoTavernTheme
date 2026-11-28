@@ -357,10 +357,12 @@ function buildRow(raw, onChange) {
             field.append(input);
             refresh = () => {
                 const value = getValue(control);
-                const fallback = control.type === 'color'
-                    ? getComputedStyle(document.body).getPropertyValue(COLOR_FIELDS.find(f => f.key === control.key).cssVar).trim()
+                const colorField = control.type === 'color' ? COLOR_FIELDS.find(f => f.key === control.key) : null;
+                const fallback = colorField
+                    ? getComputedStyle(document.body).getPropertyValue(colorField.cssVar).trim()
                     : control.def;
-                input.value = HEX_COLOR.test(value ?? '') ? value : (HEX_COLOR.test(fallback) ? fallback : '#000000');
+                const preview = colorField?.preview === 'accent' ? getComputedStyle(document.body).getPropertyValue('--yt-accent').trim() : colorField?.preview;
+                input.value = HEX_COLOR.test(value ?? '') ? value : [fallback, preview].find(v => HEX_COLOR.test(v ?? '')) ?? '#000000';
             };
             break;
         }
