@@ -9,12 +9,22 @@ export const COLOR_FIELDS = Object.freeze([
     { group: 'Character', key: 'charText', label: 'Text', cssVar: '--yt-char-text', preview: '#f0f0f0' },
     { group: 'Character', key: 'charQuote', label: 'Dialogue "…"', cssVar: '--yt-char-quote', preview: 'accent' },
     { group: 'Character', key: 'charNarration', label: 'Narration *…*', cssVar: '--yt-char-em', preview: '#a8a8a8' },
+    { group: 'Character', key: 'charBold', label: 'Bold **…**', cssVar: '--yt-char-bold', preview: '#f0f0f0' },
+    { group: 'Character', key: 'charGlow', label: 'Dialogue glow', cssVar: '--yt-char-glow', preview: '#f597e8' },
     { group: 'Character', key: 'charBubble', label: 'Bubble', cssVar: '--yt-char-bubble', preview: '#232527' },
+    { group: 'Character', key: 'charBorder', label: 'Bubble border', cssVar: '--yt-char-border', preview: '#3a3c3e' },
     { group: 'You', key: 'userName', label: 'Name', cssVar: '--yt-user-name', preview: '#f0f0f0' },
     { group: 'You', key: 'userText', label: 'Text', cssVar: '--yt-user-text', preview: '#f0f0f0' },
     { group: 'You', key: 'userQuote', label: 'Dialogue "…"', cssVar: '--yt-user-quote', preview: '#f0f0f0' },
     { group: 'You', key: 'userNarration', label: 'Narration *…*', cssVar: '--yt-user-em', preview: '#a8a8a8' },
+    { group: 'You', key: 'userBold', label: 'Bold **…**', cssVar: '--yt-user-bold', preview: '#f0f0f0' },
+    { group: 'You', key: 'userGlow', label: 'Dialogue glow', cssVar: '--yt-user-glow', preview: '#f0f0f0' },
     { group: 'You', key: 'userBubble', label: 'Bubble', cssVar: '--yt-user-bubble', preview: '#3a3d33' },
+    { group: 'You', key: 'userBorder', label: 'Bubble border', cssVar: '--yt-user-border', preview: '#6b4a66' },
+    { group: 'Formatting', key: 'underline', label: 'Underline', cssVar: '--yt-underline', preview: '#f0f0f0' },
+    { group: 'Formatting', key: 'strike', label: 'Strikethrough', cssVar: '--yt-strike', preview: '#a8a8a8' },
+    { group: 'Formatting', key: 'code', label: 'Inline code', cssVar: '--yt-code', preview: '#b3b3b3' },
+    { group: 'Formatting', key: 'link', label: 'Links', cssVar: '--yt-link', preview: 'accent' },
 ]);
 
 const EXPORT_FILE = 'yodayo-tavern-theme.json';

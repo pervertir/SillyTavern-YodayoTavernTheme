@@ -33,7 +33,7 @@ body.yodayo-tavern #chat .mes .mes_block {
     background-color: var(--yt-panel-surface);
     backdrop-filter: var(--yt-backdrop);
     -webkit-backdrop-filter: var(--yt-backdrop);
-    border: 1px solid var(--yt-line);
+    border: 1px solid var(--yt-char-border);
     border-radius: 4px var(--yt-bubble-radius) var(--yt-bubble-radius) var(--yt-bubble-radius);
 }
 
@@ -442,7 +442,7 @@ body.yodayo-tavern #chat .mes .mes_text {
 
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_block {
     background-color: color-mix(in srgb, var(--yt-accent) 14%, var(--yt-panel-surface));
-    border-color: var(--yt-accent-line);
+    border-color: var(--yt-user-border);
 }
 
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text {
@@ -521,6 +521,42 @@ body.yodayo-tavern #chat .mes[is_user="true"] .mes_text .quote {
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text em,
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text i {
     color: var(--yt-user-em);
+}
+
+/* Bold, glow and formatting colors are unset until chosen, so they inherit as before.
+   The glow is !important to win over ST's "No text shadows" option, which is on by default. */
+body.yodayo-tavern #chat .mes:not([is_user="true"]) .mes_text :is(strong, b) {
+    color: var(--yt-char-bold);
+}
+
+body.yodayo-tavern #chat .mes[is_user="true"] .mes_text :is(strong, b) {
+    color: var(--yt-user-bold);
+}
+
+body.yodayo-tavern #chat .mes:not([is_user="true"]) .mes_text :is(q, .quote),
+body.yodayo-tavern #chat .mes:not([is_user="true"]) .mes_text :is(q, .quote) * {
+    text-shadow: 0 0 0.6em var(--yt-char-glow) !important;
+}
+
+body.yodayo-tavern #chat .mes[is_user="true"] .mes_text :is(q, .quote),
+body.yodayo-tavern #chat .mes[is_user="true"] .mes_text :is(q, .quote) * {
+    text-shadow: 0 0 0.6em var(--yt-user-glow) !important;
+}
+
+body.yodayo-tavern #chat .mes .mes_text u {
+    color: var(--yt-underline, var(--SmartThemeUnderlineColor));
+}
+
+body.yodayo-tavern #chat .mes .mes_text :is(s, del) {
+    color: var(--yt-strike);
+}
+
+body.yodayo-tavern #chat .mes .mes_text :not(pre) > code {
+    color: var(--yt-code, var(--white70a));
+}
+
+body.yodayo-tavern #chat .mes .mes_text a {
+    color: var(--yt-link, var(--yt-accent-2, var(--yt-accent)));
 }
 
 /* "This chat is temporary" note in assistant chats: a centered grey pill, no avatar or name */
