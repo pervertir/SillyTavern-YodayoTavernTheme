@@ -8,7 +8,7 @@ import { registerExtensionSwitch } from './lib/theme-extensions.js';
 import { registerTheme, reloadPage } from './lib/theme-exclusive.js';
 import { setMountCallback, setMounted } from './mount.js';
 import { initGroupCreate } from './groups.js';
-import { applyColors, getCharacterImageOverride, initBackupControls, initColorControls } from './colors.js';
+import { applyColors, applyMemberColors, getCharacterImageOverride, initBackupControls, initColorControls } from './colors.js';
 import { applySheetWidths, initSheetResizers } from './sheets.js';
 import { applyVnHeight, initVnMode } from './vn.js';
 import { initSliderFills, refreshSliderFills } from './sliders.js';
@@ -345,6 +345,7 @@ function applySettings() {
     $('#yt_conflict_note').toggleClass('displayNone', !(settings.enabled && isMoonlitEnabled()));
     const overrides = getEffectiveOverrides(settings);
     applyColors(settings, overrides.colors);
+    applyMemberColors(settings, overrides.colors);
     applyAdvanced({ ...settings, advanced: { ...settings.advanced, ...overrides.advanced } });
     applyBackgroundOverride(settings);
     // avatar size may have changed
@@ -866,6 +867,11 @@ async function init() {
         applySettings();
         refreshColorControls();
         refreshCharacterSettings();
+    });
+    // members joined, left or were renamed: their colors follow
+    eventSource.on(eventTypes.GROUP_UPDATED, () => {
+        applySettings();
+        refreshColorControls();
     });
     eventSource.on(eventTypes.CHARACTER_EDITED, async () => {
         // a new avatar keeps the same file name, so its old cutout may be stale
