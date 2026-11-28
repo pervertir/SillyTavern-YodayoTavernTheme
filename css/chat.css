@@ -509,15 +509,18 @@ body.yodayo-tavern #chat .mes:not([is_user="true"]) .mes_text i {
     color: var(--yt-char-em);
 }
 
-body.yodayo-tavern #chat .mes[is_user="true"] .mes_text,
+body.yodayo-tavern #chat .mes[is_user="true"] .mes_text {
+    color: var(--yt-user-text);
+}
+
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text q,
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text .quote {
-    color: var(--yt-user-text);
+    color: var(--yt-user-quote);
 }
 
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text em,
 body.yodayo-tavern #chat .mes[is_user="true"] .mes_text i {
-    color: color-mix(in srgb, var(--yt-user-text) 70%, transparent);
+    color: var(--yt-user-em);
 }
 
 /* "This chat is temporary" note in assistant chats: a centered grey pill, no avatar or name */
