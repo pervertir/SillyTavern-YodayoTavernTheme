@@ -38,6 +38,8 @@ body.yodayo-tavern {
     --yt-char-bubble: var(--yt-surface);
     --yt-user-name: var(--yt-text);
     --yt-user-text: var(--yt-text);
+    --yt-user-quote: var(--yt-user-text);
+    --yt-user-em: color-mix(in srgb, var(--yt-user-text) 70%, transparent);
     --yt-user-bubble: color-mix(in srgb, var(--yt-accent) 14%, var(--yt-surface));
 
     /* Spacing scale */

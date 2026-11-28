@@ -487,7 +487,7 @@ function buildPreview() {
         </div>
         <div class="yt-cz-pv-chat">
             <div class="yt-cz-pv-mes"><div class="yt-cz-pv-avatar"></div><div class="yt-cz-pv-bubble yt-cz-pv-char"><b>Character</b><p><em>She waves.</em> <q>Hello there!</q> How are you today?</p></div></div>
-            <div class="yt-cz-pv-mes yt-cz-pv-user"><div class="yt-cz-pv-bubble"><b>You</b><p>Doing well, thanks!</p></div></div>
+            <div class="yt-cz-pv-mes yt-cz-pv-user"><div class="yt-cz-pv-bubble"><b>You</b><p><em>Smiles back.</em> <q>Doing well, thanks!</q></p></div></div>
             <div class="yt-cz-pv-composer"><span>Type a message…</span><i class="fa-solid fa-paper-plane"></i></div>
         </div>`;
     return preview;

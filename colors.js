@@ -12,6 +12,8 @@ export const COLOR_FIELDS = Object.freeze([
     { group: 'Character', key: 'charBubble', label: 'Bubble', cssVar: '--yt-char-bubble', preview: '#232527' },
     { group: 'You', key: 'userName', label: 'Name', cssVar: '--yt-user-name', preview: '#f0f0f0' },
     { group: 'You', key: 'userText', label: 'Text', cssVar: '--yt-user-text', preview: '#f0f0f0' },
+    { group: 'You', key: 'userQuote', label: 'Dialogue "…"', cssVar: '--yt-user-quote', preview: '#f0f0f0' },
+    { group: 'You', key: 'userNarration', label: 'Narration *…*', cssVar: '--yt-user-em', preview: '#a8a8a8' },
     { group: 'You', key: 'userBubble', label: 'Bubble', cssVar: '--yt-user-bubble', preview: '#3a3d33' },
 ]);
 
