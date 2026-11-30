@@ -390,3 +390,8 @@
         scroll-margin-top: 0;
     }
 }
+
+.yt-cz-field input.yt-hex {
+    flex: 0 0 auto;
+    width: 6.5em;
+}

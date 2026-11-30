@@ -124,3 +124,17 @@ body.yodayo-tavern input[type="color"]::-moz-color-swatch {
 body.yodayo-tavern input[type="color"]:hover {
     box-shadow: 0 0 0 2px rgba(230, 230, 230, 0.35);
 }
+
+.yt-hex.text_pole {
+    flex: 0 0 auto;
+    width: 6.5em;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em;
+    text-transform: lowercase;
+}
+
+.yt-hex[aria-invalid] {
+    outline: 1px solid var(--warning, #e5534b);
+}

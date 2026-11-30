@@ -17,6 +17,7 @@
 import { ADVANCED_GROUPS } from './advanced.js';
 import { COLOR_FIELDS } from './colors.js';
 import { BODY_CLASS, downloadJson, el, HEX_COLOR, hexToRgb, TITLE } from './util.js';
+import { hexField } from './lib/hex-field.js';
 
 const THEME_ID = BODY_CLASS;
 const VERSION = 1;
@@ -354,7 +355,7 @@ function buildRow(raw, onChange) {
             const input = el('input');
             input.type = 'color';
             input.addEventListener('input', () => commit(input.value));
-            field.append(input);
+            field.append(input, hexField(input, { prefix: 'yt' }));
             refresh = () => {
                 const value = getValue(control);
                 const colorField = control.type === 'color' ? COLOR_FIELDS.find(f => f.key === control.key) : null;
@@ -378,7 +379,7 @@ function buildRow(raw, onChange) {
             const read = () => [input.value, Number(alpha.value)];
             input.addEventListener('input', () => commit(read()));
             alpha.addEventListener('input', () => { out.textContent = `${alpha.value}%`; commit(read()); });
-            field.append(input, alpha, out);
+            field.append(input, hexField(input, { prefix: 'yt' }), alpha, out);
             refresh = () => {
                 const [hex, a] = getValue(control);
                 input.value = hex;

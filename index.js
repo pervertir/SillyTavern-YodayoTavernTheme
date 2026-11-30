@@ -7,6 +7,7 @@ import { applyCustomize, initCustomize, openCustomize } from './customize.js';
 import { registerExtensionSwitch } from './lib/theme-extensions.js';
 import { registerTheme, reloadPage } from './lib/theme-exclusive.js';
 import { setMountCallback, setMounted } from './mount.js';
+import { hexField } from './lib/hex-field.js';
 import { initGroupCreate } from './groups.js';
 import { applyColors, applyMemberColors, getCharacterImageOverride, initBackupControls, initColorControls } from './colors.js';
 import { applySheetWidths, initSheetResizers } from './sheets.js';
@@ -421,6 +422,8 @@ function bindSettingsUI() {
         // unpausing the preset puts the Custom CSS back too; it stays off while the theme is on
         muteCustomCss(getSettings().enabled);
     });
+    const accent = /** @type {HTMLInputElement} */ (document.getElementById('yt_accent'));
+    accent.after(hexField(accent, { prefix: 'yt', label: 'Accent color' }));
     $('#yt_accent').on('input', function () {
         update('accent', String($(this).val()));
     });
