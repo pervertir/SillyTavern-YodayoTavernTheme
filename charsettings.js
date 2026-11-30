@@ -6,6 +6,7 @@
 // the image, background removal and size of every member.
 
 import { openNicknames } from './lib/chat-nicknames.js';
+import { hexField } from './lib/hex-field.js';
 import { COLOR_FIELDS } from './colors.js';
 import { ADVANCED_GROUPS } from './advanced.js';
 import { getCachedCutout, isCutoutPending, isPluginAvailable } from './bgremove.js';
@@ -259,7 +260,7 @@ export function initCharacterSettings({ getSettings, onChange }) {
             const input = el('input');
             input.type = 'color';
             input.addEventListener('input', () => edit(target => { target.colors[field.key] = input.value; }));
-            row.append(label, input, resetButton(() => edit(target => { delete target.colors[field.key]; })));
+            row.append(label, input, hexField(input, { prefix: 'yt' }), resetButton(() => edit(target => { delete target.colors[field.key]; })));
             body.append(row);
             refreshers.push(() => {
                 const own = current().colors[field.key];

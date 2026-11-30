@@ -3,6 +3,7 @@
 // or is handled specially (raw CSS, visual novel height). css/advanced.css uses them.
 
 import { debounce, el, hexToRgb } from './util.js';
+import { hexField } from './lib/hex-field.js';
 
 const RAW_CSS_ID = 'yt-raw-css';
 
@@ -254,7 +255,7 @@ export function initAdvancedControls({ getSettings, onChange }) {
                     input.type = 'color';
                     input.id = id;
                     input.addEventListener('input', () => setValue(item, input.value));
-                    row.append(input);
+                    row.append(input, hexField(input, { prefix: 'yt' }));
                     refreshers.push(() => { input.value = getValue(getSettings(), item); });
                 } else if (item.type === 'rgba') {
                     const input = el('input');
@@ -268,7 +269,7 @@ export function initAdvancedControls({ getSettings, onChange }) {
                     const update = () => setValue(item, [input.value, Number(alpha.value)]);
                     input.addEventListener('input', update);
                     alpha.addEventListener('input', update);
-                    row.append(input, alpha);
+                    row.append(input, hexField(input, { prefix: 'yt' }), alpha);
                     refreshers.push(() => {
                         const [hex, a] = getValue(getSettings(), item);
                         input.value = hex;

@@ -2,6 +2,7 @@
 // optional per-character overrides, a per-character image, and JSON export/import.
 
 import { debounce, downloadJson, el, getCurrentAvatar, HEX_COLOR, TITLE } from './util.js';
+import { hexField } from './lib/hex-field.js';
 
 /** Each color maps to a CSS variable; null in settings means "use the theme default". */
 export const COLOR_FIELDS = Object.freeze([
@@ -189,7 +190,7 @@ export function initColorControls({ getSettings, onChange }) {
             onChange();
         });
 
-        row.append(label, input, reset);
+        row.append(label, input, hexField(input, { prefix: 'yt' }), reset);
         rows.append(row);
     }
 
